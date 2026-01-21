@@ -1,0 +1,325 @@
+/* ===============================
+   1. ROOT VARIABLES
+================================ */
+
+:root {
+    --primary: #4CAF50;
+    --secondary: #00c3ff;
+    --dark: #222;
+    --light: #f9fafb;
+    --text: #374151;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ===============================
+   2. RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* ===============================
+   3. GLOBAL
+================================ */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 16px;
+}
+
+.section {
+    min-height: 100vh;
+    padding: 60px 0;
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* ===============================
+   4. HEADER & NAVBAR
+================================ */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--dark);
+    padding: 15px 30px;
+}
+
+.logo-text {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+}
+
+.menu a:hover {
+    color: var(--secondary);
+}
+
+
+/* ===============================
+   5. HERO
+================================ */
+
+.hero {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.hero img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    margin: 40px auto;
+}
+
+
+/* ===============================
+   6. SKILLS
+================================ */
+
+.skills-section {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.skills-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.skill {
+    padding: 10px 20px;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/* ===============================
+   7. TIMELINE
+================================ */
+
+.timeline {
+    position: relative;
+    padding: 60px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #dee2e6;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.timeline-icon {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* ===============================
+   8. PRODUCTS
+================================ */
+
+.products {
+    padding: 60px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 40px 0;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: var(--secondary);
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+
+/* ===============================
+   9. CONTACT FORM
+================================ */
+
+.contact-form-container {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+textarea.form-control {
+    min-height: 180px;
+}
+
+.submit-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 10px;
+    background: var(--dark);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--primary);
+}
+
+
+/* ===============================
+   10. FOOTER
+================================ */
+
+footer {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* ===============================
+   11. RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    .menu {
+        flex-direction: column;
+        margin-top: 10px;
+    }
+    .timeline::before {
+        left: 20px;
+    }
+    .timeline-icon {
+        left: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 0;
+    }
+    .skills-section h2 {
+        font-size: 1.6rem;
+    }
+}

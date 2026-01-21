@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Gallery - Keychain, Bag & Backpack Groups</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+         :root {
+            --keychain-color: #3498db;
+            --bag-color: #e74c3c;
+            --backpack-color: #2ecc71;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header Styles */
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6583);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #3498db;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* Section Styles */
+        
+        .section-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+        }
+        
+        .keychain-group .section-header {
+            border-color: var(--keychain-color);
+        }
+        
+        .bag-group .section-header {
+            border-color: var(--bag-color);
+        }
+        
+        .backpack-group .section-header {
+            border-color: var(--backpack-color);
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            font-size: 2rem;
+        }
+        
+        .keychain-group .section-title i {
+            color: var(--keychain-color);
+        }
+        
+        .bag-group .section-title i {
+            color: var(--bag-color);
+        }
+        
+        .backpack-group .section-title i {
+            color: var(--backpack-color);
+        }
+        
+        .group-director {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        /* Product Grid */
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border-top: 5px solid;
+        }
+        
+        .keychain-group .product-card {
+            border-top-color: var(--keychain-color);
+        }
+        
+        .bag-group .product-card {
+            border-top-color: var(--bag-color);
+        }
+        
+        .backpack-group .product-card {
+            border-top-color: var(--backpack-color);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .quick-view {
+            background: white;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .quick-view:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tag {
+            background: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+        
+        .keychain-group .feature-tag {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .bag-group .feature-tag {
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+        
+        .backpack-group .feature-tag {
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .keychain-group .add-to-cart:hover {
+            background-color: var(--keychain-color);
+        }
+        
+        .bag-group .add-to-cart:hover {
+            background-color: var(--bag-color);
+        }
+        
+        .backpack-group .add-to-cart:hover {
+            background-color: var(--backpack-color);
+        }
+        /* Footer Styles */
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #3498db;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section ul li a:hover {
+            color: #3498db;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .group-director {
+                align-self: flex-start;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .section-container {
+                padding: 1.5rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+            .product-image-container {
+                height: 180px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            header {
+                padding: 1.5rem 0;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .product-image-container {
+                height: 150px;
+            }
+            .product-info {
+                padding: 15px;
+            }
+            .product-name {
+                font-size: 1.1rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-image-container {
+                height: 200px;
+            }
+        }
+        /* Group Navigation */
+        
+        .group-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .group-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .group-btn.keychain-btn {
+            background-color: var(--keychain-color);
+            color: white;
+        }
+        
+        .group-btn.bag-btn {
+            background-color: var(--bag-color);
+            color: white;
+        }
+        
+        .group-btn.backpack-btn {
+            background-color: var(--backpack-color);
+            color: white;
+        }
+        
+        .group-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1 style="color:#f5f7fa">Wellcome VLPK Store</h1>
+            </div>
+            <p class="tagline">រកឃើញផលិតផលប្រភេទ Keychain, Bag និង Backpack ដែលមានគុណភាពខ្ពស់បំផុត</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Group Navigation -->
+        <div class="group-navigation">
+            <button class="group-btn keychain-btn" data-group="keychain">
+                <i class="fas fa-key"></i> Keychain Group
+            </button>
+            <button class="group-btn bag-btn" data-group="bag">
+                <i class="fas fa-shopping-bag"></i> Bag Group
+            </button>
+            <button class="group-btn backpack-btn" data-group="backpack">
+                <i class="fas fa-hiking"></i> Backpack Group
+            </button>
+        </div>
+
+        <!-- Keychain Group -->
+        <section class="section-container keychain-group" id="keychain-group">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-key"></i> Keychain Group
+                </h2>
+                <div class="group-director">
+                    <i class="fas fa-user-tie"></i> ដោយ៖ Gojo Sato
+                </div>
+            </div>
+            <div class="products-grid" id="keychain-products">
+                <!-- Keychain products will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Bag Group -->
+        <section class="section-container bag-group" id="bag-group">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-bag"></i> Bag Group
+                </h2>
+                <div class="group-director">
+                    <i class="fas fa-user-tie"></i> ក្រុមផលិតករប្រភេទកាបូប
+                </div>
+            </div>
+            <div class="products-grid" id="bag-products">
+                <!-- Bag products will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Backpack Group -->
+        <section class="section-container backpack-group" id="backpack-group">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-hiking"></i> Backpack Group
+                </h2>
+                <div class="group-director">
+                    <i class="fas fa-user-tie"></i> ក្រុមផលិតករប្រភេទកាបូបស្ពាយ
+                </div>
+            </div>
+            <div class="products-grid" id="backpack-products">
+                <!-- Backpack products will be generated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>អំពីយើង</h3>
+                    <p>MyStand គឺជាក្រុមហ៊ុនផលិតផលិតផលប្រភេទ Keychain, Bag និង Backpack ដែលមានគុណភាពខ្ពស់បំផុតនៅក្នុងទីផ្សារ។</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>ក្រុមផលិតផល</h3>
+                    <ul>
+                        <li><a href="#keychain-group">Keychain Group</a></li>
+                        <li><a href="#bag-group">Bag Group</a></li>
+                        <li><a href="#backpack-group">Backpack Group</a></li>
+                        <li><a href="#">ផលិតផលថ្មីៗ</a></li>
+                        <li><a href="#">ផលិតផលពេញនិយម</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>សេវាកម្ម</h3>
+                    <ul>
+                        <li><a href="#">ការដឹកជញ្ជូន</a></li>
+                        <li><a href="#">ការធានាគុណភាព</a></li>
+                        <li><a href="#">ការជួសជុល</a></li>
+                        <li><a href="#">ការត្រឡប់ទំនិញ</a></li>
+                        <li><a href="#">ជំនួយ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>ទំនាក់ទំនង៖ vlkp112030@www.com | លេខទូរស័ព្ទ៖ 097 337 675</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data for each group
+        const productData = {
+
+
+                function generateProductCards(group, containerId) {
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = '';
+
+                    productData[group].forEach(product => {
+                                const productCard = document.createElement('div');
+                                productCard.className = 'product-card';
+                                productCard.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-overlay">
+                            <button class="quick-view">មើលរហ័ស</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-features">
+                            ${product.features.map(feature => `<span class="feature-tag">${feature}</span>`).join('')}
+                        </div>
+                        <button class="add-to-cart">ដាក់ក្នុងរទេះ</button>
+                    </div>
+                `;
+                
+                // Add event listener for add to cart button
+                const addToCartBtn = productCard.querySelector('.add-to-cart');
+                addToCartBtn.addEventListener('click', () => {
+                    alert(`បានបន្ថែម "${product.name}" ចូលក្នុងរទេះឥវ៉ាន់!`);
+                    addToCartBtn.textContent = 'បានបន្ថែម';
+                    addToCartBtn.style.backgroundColor = '#27ae60';
+                    
+                    setTimeout(() => {
+                        addToCartBtn.textContent = 'ដាក់ក្នុងរទេះ';
+                        addToCartBtn.style.backgroundColor = '';
+                    }, 2000);
+                });
+                
+                // Add event listener for quick view button
+                const quickViewBtn = productCard.querySelector('.quick-view');
+                quickViewBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    alert(`មើលរហ័ស: ${product.name}\nតម្លៃ: ${product.price}\nលក្ខណៈ: ${product.features.join(', ')}`);
+                });
+                
+                container.appendChild(productCard);
+            });
+        }
+
+        // Generate product cards for all groups when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            generateProductCards('keychain', 'keychain-products');
+            generateProductCards('bag', 'bag-products');
+            generateProductCards('backpack', 'backpack-products');
+            
+            // Group navigation functionality
+            const groupBtns = document.querySelectorAll('.group-btn');
+            groupBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const group = btn.getAttribute('data-group');
+                    const targetSection = document.getElementById(`${group}-group`);
+                    
+                    // Scroll to the target section
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Highlight the active button
+                    groupBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+            
+            // Display welcome message in Khmer
+            console.log("ទំព័រផលិតផល MyStand ត្រូវបានផ្ទុកដោយជោគជ័យ!");
+        });
+    </script>
+</body>
+
+</html>
+លក្ខណៈពិសេសនៃការរចនានេះ៖ ការបែងចែកក្រុមផលិតផលច្បាស់លាស់៖ Keychain Group (12 ផលិតផល) ដោយ Gojo Sato Bag Group (10 ផលិតផល) Backpack Group
